@@ -13,6 +13,7 @@ QUEUE_PTR create_new_queue() {
     p->node_count = 0;
     p->tail = NULL;
     p->head = NULL;
+    return p;
 }
 
 
