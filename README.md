@@ -11,6 +11,10 @@ Compact server to accept new socket connections and run them in a separate threa
 - Add pending connections to a queue while waiting for a service thread
 - Timeout sockets that can't be serviced within a specific time
 
-## To build (Linux)
+## To build (Linux/Mac)
 
 Run this command on command line: `gcc queue.c key_list.c server.c handler.c -o server`
+
+## To run (Linux/Mac)
+
+Run this command on command line: `./server`
