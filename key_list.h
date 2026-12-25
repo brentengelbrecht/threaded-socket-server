@@ -1,3 +1,6 @@
+#ifndef KEY_LIST_H
+#define KEY_LIST_H
+
 #include <stdlib.h>
 #include <pthread.h>
 #include <stdbool.h>
@@ -31,3 +34,5 @@ int get_key_list_size(KEY_LIST_PTR q);
 bool set_key_list_size(KEY_LIST_PTR q, int new_size);
 bool is_key_list_full(KEY_LIST_PTR q);
 int get_next_key(KEY_LIST_PTR q);
+
+#endif

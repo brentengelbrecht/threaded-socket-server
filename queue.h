@@ -1,3 +1,6 @@
+#ifndef QUEUE_H
+#define QUEUE_H
+
 #include <stdlib.h>
 #include <stdbool.h>
 
@@ -25,3 +28,5 @@ void process_queue(QUEUE_PTR q, bool (*proc)(void *data));
 bool enqueue(QUEUE_PTR q, void *data);
 void *dequeue(QUEUE_PTR q);
 int queue_size(QUEUE_PTR q);
+
+#endif
