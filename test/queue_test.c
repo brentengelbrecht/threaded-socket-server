@@ -12,14 +12,31 @@ typedef struct {
     PROCESS_QUEUE_TEST_DATA *state;
 } PROCESS_QUEUE_TEST_PAYLOAD;
 
+typedef struct {
+    int tests_run;
+    int failures;
+} TEST_RESULTS;
+
+static void run_test(TEST_RESULTS *results, const char *test_name, int (*test_fn)(void)) {
+    results->tests_run++;
+    if (test_fn() != 0) {
+        results->failures++;
+        printf("Test failed: %s\n", test_name);
+    }
+}
+
 int main() {
-    TEST_ASSERT(test_create_queue());
-    TEST_ASSERT(test_queue_size());
-    TEST_ASSERT(test_add_node_to_queue());
-    TEST_ASSERT(test_remove_node_from_queue());
-    TEST_ASSERT(test_remove_node_from_empty_queue());
-    TEST_ASSERT(test_process_queue());
-    return 0;
+    TEST_RESULTS results = {0, 0};
+
+    run_test(&results, "test_create_queue", test_create_queue);
+    run_test(&results, "test_queue_size", test_queue_size);
+    run_test(&results, "test_add_node_to_queue", test_add_node_to_queue);
+    run_test(&results, "test_remove_node_from_queue", test_remove_node_from_queue);
+    run_test(&results, "test_remove_node_from_empty_queue", test_remove_node_from_empty_queue);
+    run_test(&results, "test_process_queue", test_process_queue);
+
+    printf("Tests run: %d, Failures: %d\n", results.tests_run, results.failures);
+    return results.failures == 0 ? 0 : 1;
 }
 
 int test_create_queue() {
