@@ -15,6 +15,10 @@ Compact server to accept new socket connections and run them in a separate threa
 
 Run this command on command line: `gcc queue.c key_list.c server.c handler.c -o server`
 
+## To run the tests (Linux/Mac)
+
+From the repository root, build and run the queue tests with: `gcc queue.c test/queue_test.c -o test/queue_test && ./test/queue_test`
+
 ## To run (Linux/Mac)
 
 Run this command on command line: `./server`
